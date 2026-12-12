@@ -20,66 +20,53 @@ if (navLinks) {
 
 
 // =========================
-// 2. Update Theme
+// 2. Apply and remember the color theme
 // =========================
 
-function setTheme(theme) {
-
-    document.documentElement.setAttribute("data-theme", theme);
-
-    try {
-        localStorage.setItem("voicebank-theme", theme);
-    } catch (error) {
-        console.warn("Theme preference could not be saved.");
-    }
-
-    if (theme === "light") {
-
-        themeButton.textContent = "☾ Dark Mode";
-        themeButton.setAttribute("aria-label", "Switch to dark mode");
-
-    } else {
-
-        themeButton.textContent = "☀ Light Mode";
-        themeButton.setAttribute("aria-label", "Switch to light mode");
-
-    }
-
-}
-
-
-// =========================
-// 3. Load Saved Theme
-// =========================
-
-let savedTheme = "dark";
+const themeStorageKey = "voicebank-theme-preference";
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+let userTheme = null;
 
 try {
-    if (localStorage.getItem("voicebank-theme") === "light") {
-        savedTheme = "light";
+    const savedTheme = localStorage.getItem(themeStorageKey);
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+        userTheme = savedTheme;
     }
 } catch (error) {
     console.warn("Theme preference could not be loaded.");
 }
 
-setTheme(savedTheme);
+function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
 
+    if (theme === "light") {
+        themeButton.textContent = "☾ Dark Mode";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+    } else {
+        themeButton.textContent = "☀ Light Mode";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+    }
+}
 
-// =========================
-// 4. Theme Button Event
-// =========================
+setTheme(userTheme ?? (systemTheme.matches ? "dark" : "light"));
+
+systemTheme.addEventListener("change", function (event) {
+    if (userTheme === null) {
+        setTheme(event.matches ? "dark" : "light");
+    }
+});
 
 themeButton.addEventListener("click", function () {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+    userTheme = currentTheme === "light" ? "dark" : "light";
+    setTheme(userTheme);
 
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
-
-    if (currentTheme === "light") {
-        setTheme("dark");
-    } else {
-        setTheme("light");
+    try {
+        localStorage.setItem(themeStorageKey, userTheme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
     }
-
 });
 
 
