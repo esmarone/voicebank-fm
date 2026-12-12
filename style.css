@@ -1,0 +1,631 @@
+
+@font-face {
+    font-family: "Amoria";
+    src: url("fonts/AMORIA.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================
+   1. Color Themes
+   ========================= */
+
+/* Dark Mode (Default) */
+
+:root {
+    color-scheme: dark;
+
+    --background: #121216;
+    --surface: #19191f;
+    --card-background: #1e1e26;
+    --placeholder: #303039;
+
+    --text-primary: #f5f5f5;
+    --text-secondary: #b9b9c5;
+
+    --accent: #2bf0a5;
+    --accent-hover: #68f6be;
+    --button-text: #121216;
+
+    --border: #35353d;
+}
+
+/* Light Mode */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #efefef;
+    --surface: #efefef;
+    --card-background: #fafafa;
+    --placeholder: #dadada;
+
+    --text-primary: #080808;
+    --text-secondary: #505050;
+
+    --accent: #080808;
+    --accent-hover: #333333;
+    --button-text: #ffffff;
+
+    --border: #c9c9c9;
+}
+
+
+/* =========================
+   2. Global Styles
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* =========================
+   3. Accessibility
+   ========================= */
+
+a:focus-visible,
+button:focus-visible,
+.hero-title:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    padding: 12px 20px;
+    background-color: var(--accent);
+    color: var(--button-text);
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+
+/* =========================
+   4. Navigation
+   ========================= */
+
+header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.logo {
+    font-family: "Amoria", Arial, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    display: inline-block;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    padding: 4px 0;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.nav-links a[aria-current="page"] {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+
+/* =========================
+   5. Theme Toggle
+   ========================= */
+
+.theme-toggle {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    background-color: var(--accent);
+    color: var(--button-text);
+    border-color: var(--accent);
+}
+
+
+/* =========================
+   6. Hero Section
+   ========================= */
+
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    max-width: 850px;
+    margin: 16px 0;
+}
+
+.hero-title {
+    cursor: help;
+}
+
+.hero > p:not(.eyebrow) {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+}
+
+
+/* =========================
+   7. Hero Translation
+   ========================= */
+
+.hero-translation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+
+    width: max-content;
+    max-width: min(480px, calc(100vw - 24px));
+
+    padding: 0 12px;
+
+    font-size: clamp(1.1rem, 3vw, 2.1rem);
+    font-weight: bold;
+    line-height: 1.4;
+
+    background-color: transparent;
+    color: #2bf0a5;
+
+    pointer-events: auto;
+}
+
+.hero-translation span {
+    display: inline;
+
+    background-color: #080808;
+    color: #2bf0a5;
+
+    padding: 0.16em 0.4em;
+
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Dark Mode Translation Outline */
+
+:root:not([data-theme="light"]) .hero-translation {
+    filter: drop-shadow(1px 0 0 #f5f5f5)
+            drop-shadow(-1px 0 0 #f5f5f5)
+            drop-shadow(0 1px 0 #f5f5f5)
+            drop-shadow(0 -1px 0 #f5f5f5);
+}
+
+.hero-translation[hidden] {
+    display: none;
+}
+
+.hero-translation[hidden] {
+    display: none;
+}
+
+
+/* =========================
+   8. Individual Page Heading
+   ========================= */
+
+.page-heading {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 20px;
+}
+
+.page-heading h1 {
+    font-size: 3rem;
+    margin: 16px 0;
+}
+
+.page-heading > p:not(.eyebrow) {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 700px;
+}
+
+
+/* =========================
+   9. Buttons
+   ========================= */
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 6px;
+}
+
+.primary-button {
+    background-color: var(--accent);
+    color: var(--button-text);
+    margin-top: 20px;
+}
+
+.primary-button:hover {
+    background-color: var(--accent-hover);
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.secondary-button:hover {
+    background-color: var(--accent);
+    color: var(--button-text);
+}
+
+.section-action {
+    text-align: center;
+    margin-top: 32px;
+}
+
+
+/* =========================
+   10. Content Sections
+   ========================= */
+
+.content-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.section-number {
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.content-section h2 {
+    font-size: 2.2rem;
+    margin: 10px 0 20px;
+}
+
+.section-description {
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+    max-width: 700px;
+}
+
+
+/* =========================
+   11. Cards
+   ========================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    margin: 16px 0 8px;
+}
+
+.card h4 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--text-secondary);
+}
+
+.image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    background-color: var(--placeholder);
+    color: var(--text-secondary);
+    border-radius: 8px;
+}
+
+.artist-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: var(--placeholder);
+}
+
+.card .tag {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.card .listening-note {
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   12. Featured Discovery
+   ========================= */
+
+.featured-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+}
+
+.featured-card .image-placeholder {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 1 / 1;
+    justify-self: center;
+}
+
+.featured-content {
+    align-self: center;
+    min-width: 0;
+}
+
+.featured-content h3 {
+    margin: 8px 0;
+}
+
+.featured-content p {
+    margin: 8px 0;
+}
+
+
+/* =========================
+   13. Playlist
+   ========================= */
+
+
+/* =========================
+   13. Playlist
+   ========================= */
+
+.playlist-preview {
+    text-align: center;
+    padding: 20px;
+}
+
+.playlist-preview > h3 {
+    text-align: left;
+    margin: 0 0 8px;
+}
+
+.playlist-preview > p {
+    text-align: left;
+    margin: 0 0 20px;
+}
+
+.playlist-preview .secondary-button {
+    margin-top: 16px;
+}
+
+.playlist-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   14. Footer
+   ========================= */
+
+footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+footer p:first-child {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+footer a {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   15. Tablet Layout
+   ========================= */
+
+@media screen and (min-width: 768px) {
+
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .hero {
+        padding: 100px 40px;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    .page-heading {
+        padding: 80px 40px;
+    }
+
+    .page-heading h1 {
+        font-size: 4rem;
+    }
+
+    .content-section {
+        padding: 64px 40px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-card {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+}
+
+
+/* =========================
+   16. Desktop Layout
+   ========================= */
+
+@media screen and (min-width: 1024px) {
+
+    .hero h1 {
+        font-size: 5rem;
+    }
+
+    .page-heading h1 {
+        font-size: 4.5rem;
+    }
+
+    .producer-grid,
+    .discovery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .genre-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   17. Reduced Motion
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
